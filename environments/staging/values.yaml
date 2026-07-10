@@ -1,19 +1,25 @@
 namespace: forseti-staging
 
+# Sobrescribimos con imágenes locales cargadas en kind
+backend:
+  fullImage: "forseti-backend:local"
+  replicas: 1
+  env:
+    SPRING_PROFILES_ACTIVE: prod
+    FORSETI_BASE_URL: http://staging.forseti.local
+
+frontend:
+  fullImage: "forseti-frontend:local"
+  replicas: 1
+
 image:
   registry: docker.io
   repository: library
   backendTag: "local"
   frontendTag: "local"
-  pullPolicy: Never   # imagen kind-loaded, no pull
+  pullPolicy: Never   # imagen kind-loaded, no pull remoto
 
 ingress:
   enabled: true
   className: nginx
   host: staging.forseti.local
-
-backend:
-  replicas: 1
-  env:
-    SPRING_PROFILES_ACTIVE: prod
-    FORSETI_BASE_URL: http://staging.forseti.local
