@@ -1,12 +1,11 @@
-# Sobrescribe helm/forseti/values.yaml para el ambiente staging
 namespace: forseti-staging
 
 image:
-  registry: ghcr.io
-  repository: tarius-s-a-s/forseti-devsecops
-  backendTag: "sha-abc1234"    # ← Jenkins reemplaza tras firmar imagen
-  frontendTag: "sha-abc1234"   # ← Jenkins reemplaza tras firmar imagen
-  pullPolicy: Always
+  registry: docker.io
+  repository: library
+  backendTag: "local"
+  frontendTag: "local"
+  pullPolicy: Never   # imagen kind-loaded, no pull
 
 ingress:
   enabled: true
